@@ -1,0 +1,16 @@
+fmt:
+	@go fmt ./...
+vet:
+	@go vet ./...
+
+clean:
+	@go clean
+	@rm -rf ./bin/
+
+build: fmt vet
+	@go build -o ./bin/go-inference-engine
+
+run: build
+	@./bin/go-inference-engine
+
+.PHONY: fmt vet clean build run
