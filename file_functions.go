@@ -74,7 +74,7 @@ func ExtractFile(file *zip.File, destDir string) error {
 }
 
 // generateRandomString generates a cryptographically secure random string of the specified length
-func GnerateRandomString(length int) string {
+func GenerateRandomString(length int) string {
 	// Calculate the number of bytes needed (hex encoding doubles the length)
 	bytesNeeded := length / 2
 	if length%2 != 0 {
