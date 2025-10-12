@@ -26,7 +26,7 @@ func (om *ONNXManager) Initialize(path string) error {
 	if om.isInitialized {
 		return nil
 	}
-	ort.SetSharedLibraryPath(path)
+	// ort.SetSharedLibraryPath(path)
 	err := ort.InitializeEnvironment()
 	if err != nil {
 		return err

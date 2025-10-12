@@ -10,4 +10,5 @@ type Model struct {
 	OutputNames []string
 	InputSize   int64
 	OutputSize  int64
+	Features    []string
 }

@@ -1,8 +1,14 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+
+	"github.com/gin-gonic/gin"
+)
 
 func main() {
+
+	// Initialize ONNX Runtime
 	om := NewONNXManager()
 	err := om.Initialize("/usr/local/lib/libonnxruntime.so")
 	if err != nil {
@@ -11,16 +17,36 @@ func main() {
 	}
 	defer om.DestroyEnvironment()
 
-	// err = om.AddSession("90a4ef9dd7", "models/90a4ef9dd7/classification.onnx")
-	// if err != nil {
-	// 	fmt.Printf("Error adding session: %v\n", err)
-	// 	return
-	// }
+	//set up gin router
+	router := gin.Default()
+	router.GET("/health", healthCheck)
+	router.POST("/upload", uploadModel)
+	router.POST("/model/load/:id", loadModel)
+	router.POST("/model/predict/:id", predict)
+	router.Run(":8080")
+}
 
-	// output, err := om.Run("90a4ef9dd7", []float32{0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9})
-	// if err != nil {
-	// 	fmt.Printf("Error running session: %v\n", err)
-	// 	return
-	// }
-	// fmt.Printf("Session run successfully, output: %v\n", output)
+func healthCheck(c *gin.Context) {
+	c.JSON(200, gin.H{
+		"status": "ok",
+	})
+}
+
+func uploadModel(c *gin.Context) {
+	//TODO:
+	//get file from from data as a zip, extract it and save it to the models dire with the unique model id
+	//and save the model info in the db
+}
+
+func loadModel(c *gin.Context) {
+	//TODO:
+	//load the model from the models dir using the model id and get the model info from the db
+}
+
+func predict(c *gin.Context) {
+	//TODO:
+	//get the model id from the url params
+	//get the input data from the request body
+	//run the model prediction
+	//return the prediction result
 }
